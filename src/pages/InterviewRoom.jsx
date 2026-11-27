@@ -233,7 +233,7 @@ export function InterviewRoom({ config, currentUser, onFinishInterview }) {
       </div>
 
       {/* Two Column Layout: Left Column AI & Visualizers, Right Column Input */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.8rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem' }}>
         
         {/* Left Column: AI Console & Simulated Webcam */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>

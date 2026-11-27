@@ -10,6 +10,7 @@ import { InterviewRoom } from './pages/InterviewRoom';
 import { ReportView } from './pages/ReportView';
 import { HistoryView } from './pages/HistoryView';
 import { SettingsView } from './pages/SettingsView';
+import { GuideView } from './pages/GuideView';
 
 import { dbService } from './db/database';
 
@@ -17,6 +18,7 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Inter-view State Transfer
   const [activeResumeData, setActiveResumeData] = useState(null);
@@ -43,21 +45,25 @@ export default function App() {
   const handleStartInterviewWithResume = (resumeData) => {
     setActiveResumeData(resumeData);
     setActiveTab('setup');
+    setIsMobileMenuOpen(false);
   };
 
   const handleLaunchInterview = (config) => {
     setActiveInterviewConfig(config);
     setActiveTab('room');
+    setIsMobileMenuOpen(false);
   };
 
   const handleFinishInterview = (sessionObj) => {
     setActiveSession(sessionObj);
     setActiveTab('report');
+    setIsMobileMenuOpen(false);
   };
 
   const handleSelectHistorySession = (sessionObj) => {
     setActiveSession(sessionObj);
     setActiveTab('report');
+    setIsMobileMenuOpen(false);
   };
 
   return (
@@ -67,14 +73,30 @@ export default function App() {
         currentUser={currentUser}
         onOpenAuth={() => setIsAuthOpen(true)}
         onLogout={handleLogout}
-        onOpenSettings={() => setActiveTab('settings')}
+        onOpenSettings={() => {
+          setActiveTab('settings');
+          setIsMobileMenuOpen(false);
+        }}
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={(tab) => {
+          setActiveTab(tab);
+          setIsMobileMenuOpen(false);
+        }}
+        isMobileOpen={isMobileMenuOpen}
+        setIsMobileOpen={setIsMobileMenuOpen}
       />
 
       {/* Main Container with Sidebar */}
       <div className="app-layout">
-        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Sidebar 
+          activeTab={activeTab} 
+          setActiveTab={(tab) => {
+            setActiveTab(tab);
+            setIsMobileMenuOpen(false);
+          }} 
+          isMobileOpen={isMobileMenuOpen}
+          setIsMobileOpen={setIsMobileMenuOpen}
+        />
 
         <main className="main-content">
           {activeTab === 'dashboard' && (
@@ -124,6 +146,12 @@ export default function App() {
 
           {activeTab === 'settings' && (
             <SettingsView />
+          )}
+
+          {activeTab === 'guide' && (
+            <GuideView 
+              setActiveTab={setActiveTab}
+            />
           )}
         </main>
       </div>

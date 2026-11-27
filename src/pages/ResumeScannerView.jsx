@@ -238,7 +238,7 @@ export function ResumeScannerView({ onStartInterviewWithResume }) {
           </div>
 
           {/* Grid Breakdown: Extracted Skills & Projects */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.8rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
             {/* Technical Skills Card */}
             <div className="glass-card" style={{ padding: '1.8rem', borderLeft: '3px solid var(--primary-light)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.2rem' }}>

@@ -74,21 +74,25 @@ export function Dashboard({ currentUser, setActiveTab, onSelectSession }) {
             Run technical mock drills matching your engineering discipline: <strong>{currentUser?.branch || 'General Engineering'}</strong>. Upload your resume to target missing keywords, optimize ATS scores, and receive instant performance metrics.
           </p>
 
-          <div style={{ display: 'flex', gap: '1.2rem', flexWrap: 'wrap' }}>
-            <button className="btn-primary" onClick={() => setActiveTab('setup')} style={{ padding: '0.85rem 1.8rem', borderRadius: '10px' }}>
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn-primary" onClick={() => setActiveTab('setup')} style={{ padding: '0.8rem 1.6rem', borderRadius: '10px' }}>
               <Play size={16} fill="white" />
               <span>Launch Mock Interview</span>
             </button>
-            <button className="btn-secondary" onClick={() => setActiveTab('scanner')} style={{ padding: '0.85rem 1.8rem', borderRadius: '10px' }}>
+            <button className="btn-secondary" onClick={() => setActiveTab('scanner')} style={{ padding: '0.8rem 1.6rem', borderRadius: '10px' }}>
               <FileText size={16} />
               <span>Scan & Audit Resume</span>
+            </button>
+            <button className="btn-secondary" onClick={() => setActiveTab('guide')} style={{ padding: '0.8rem 1.6rem', borderRadius: '10px' }}>
+              <Sparkles size={16} color="var(--primary-light)" />
+              <span>How It Works</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Stats Row with Glowing Dials */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.2rem' }}>
         
         {/* Stat 1: Interviews */}
         <div className="glass-card" style={{ padding: '1.5rem 1.8rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -155,7 +159,7 @@ export function Dashboard({ currentUser, setActiveTab, onSelectSession }) {
       </div>
 
       {/* Two Column Grid: Main Action Cards & Recent History */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem' }}>
         
         {/* Left Column: Prep Terminal Workflow */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>

@@ -31,6 +31,11 @@ Designed with a high-contrast, glassmorphic **Polar Slate** theme, Crackit deliv
 * Highlight lists of demonstrated strengths and growth areas.
 * Full replay logs of candidate responses with AI instructor feedback.
 
+### 5. 📖 Interactive Guide & Placement Playbook
+* Built-in "How to Use" handbook with step-by-step feature walkthroughs.
+* STAR Framework strategy, technical communication playbooks, and placement interview FAQs.
+* 100% responsive design with mobile drawer navigation optimized for smartphones, tablets, and desktop displays.
+
 ---
 
 ## 📸 Interface Preview

@@ -64,7 +64,7 @@ export function InterviewSetup({ currentUser, initialResumeData, onLaunchIntervi
       {/* Configuration Form */}
       <form onSubmit={handleSubmit} className="glass-card" style={{ padding: '2.2rem', display: 'flex', flexDirection: 'column', gap: '1.8rem' }}>
         {/* Branch & Target Role */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.2rem' }}>
           <div className="form-group">
             <label className="form-label">Engineering Discipline / Branch</label>
             <div style={{ position: 'relative' }}>
@@ -133,7 +133,7 @@ export function InterviewSetup({ currentUser, initialResumeData, onLaunchIntervi
         {/* Mode Selector: Voice Speech vs Text */}
         <div>
           <label className="form-label" style={{ marginBottom: '0.7rem', display: 'block' }}>Interview Audio & Input Mode</label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.2rem' }}>
             <div
               onClick={() => setMode('voice')}
               style={{
@@ -201,7 +201,7 @@ export function InterviewSetup({ currentUser, initialResumeData, onLaunchIntervi
         </div>
 
         {/* Difficulty & Question Count */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.2rem' }}>
           <div className="form-group">
             <label className="form-label">Difficulty Level</label>
             <select className="form-select" style={{ background: 'rgba(255,255,255,0.75)', border: '1px solid rgba(0,0,0,0.08)' }} value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>

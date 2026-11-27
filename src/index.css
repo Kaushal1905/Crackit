@@ -390,24 +390,194 @@ a:hover {
 .sound-wave-bar:nth-child(4) { animation-delay: 0.45s; }
 .sound-wave-bar:nth-child(5) { animation-delay: 0.6s; }
 
-/* Grid Layouts */
+/* Layout & Responsive Navigation Architecture */
 .app-layout {
   display: flex;
-  min-height: 100vh;
+  min-height: calc(100vh - 65px);
+  position: relative;
 }
+
 .main-content {
   flex: 1;
   padding: 2.2rem;
   max-width: 1400px;
   margin: 0 auto;
+  width: 100%;
 }
 
-/* Responsive adjustments */
+/* Sidebar Styling */
+.app-sidebar {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 1.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 65px);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.015);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 40;
+}
+
+.sidebar-mobile-header {
+  display: none;
+}
+
+.sidebar-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.sidebar-close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--accent-rose);
+}
+
+.navbar-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+.navbar-mobile-toggle:hover {
+  background: rgba(99, 102, 241, 0.08);
+  color: var(--primary);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ==========================================================
+   Responsive Media Queries for Tablets & Mobile Devices
+   ========================================================== */
+
 @media (max-width: 1024px) {
+  .main-content {
+    padding: 1.8rem 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
   .app-layout {
     flex-direction: column;
   }
+
+  /* Transform Sidebar into a Slide-in Mobile Drawer */
+  .navbar-mobile-toggle {
+    display: flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 998;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 82vw;
+    height: 100vh;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.12);
+    transform: translateX(-100%);
+    overflow-y: auto;
+    padding: 1.5rem 1.2rem;
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
   .main-content {
-    padding: 1.4rem;
+    padding: 1.2rem 0.9rem;
+  }
+
+  /* Form and Dialog Optimization for Mobile */
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px; /* Prevents unwanted iOS auto-zoom on input focus */
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .app-navbar {
+    padding: 0.65rem 0.9rem !important;
+  }
+
+  .navbar-tagline {
+    display: none !important;
+  }
+
+  .navbar-btech-badge {
+    display: none !important;
+  }
+
+  .navbar-btn-text {
+    display: none !important;
+  }
+
+  .navbar-user-info {
+    display: none !important;
+  }
+
+  .navbar-action-btn {
+    padding: 0.45rem 0.6rem !important;
+  }
+
+  .main-content {
+    padding: 1rem 0.6rem;
+  }
+
+  .glass-card {
+    border-radius: var(--radius-sm);
   }
 }

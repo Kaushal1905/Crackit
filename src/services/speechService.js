@@ -1,4 +1,4 @@
-// Intervio Web Speech API Service (TTS & STT)
+// Crackit Web Speech API Service (TTS & STT)
 
 class SpeechService {
   constructor() {

@@ -60,7 +60,7 @@ export function SettingsView() {
             />
           </div>
           <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
-            Intervio has a powerful built-in offline BTech AI interviewer engine. Entering your key enables optional live Gemini 1.5 Flash API calls for deeper customized answer evaluations.
+            Crackit has a powerful built-in offline BTech AI interviewer engine. Entering your key enables optional live Gemini 1.5 Flash API calls for deeper customized answer evaluations.
           </p>
         </div>
 

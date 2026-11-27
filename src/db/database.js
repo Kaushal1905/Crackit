@@ -1,6 +1,6 @@
-// Intervio Local IndexedDB & Storage Database Layer
+// Crackit Local IndexedDB & Storage Database Layer
 
-const DB_NAME = 'IntervioDB';
+const DB_NAME = 'CrackitDB';
 const DB_VERSION = 1;
 
 let dbPromise = null;
@@ -43,16 +43,21 @@ function openDB() {
 
 // Fallback LocalStorage handler if IndexedDB fails in certain browsers
 const STORAGE_KEYS = {
-  USERS: 'intervio_users',
-  RESUMES: 'intervio_resumes',
-  SESSIONS: 'intervio_sessions',
-  CURRENT_USER: 'intervio_current_user',
-  SETTINGS: 'intervio_settings'
+  USERS: 'crackit_users',
+  RESUMES: 'crackit_resumes',
+  SESSIONS: 'crackit_sessions',
+  CURRENT_USER: 'crackit_current_user',
+  SETTINGS: 'crackit_settings'
 };
 
 function getLocalItem(key, defaultVal = []) {
   try {
-    const item = localStorage.getItem(key);
+    let item = localStorage.getItem(key);
+    // Backward compatibility for existing Intervio data
+    if (!item) {
+      const legacyKey = key.replace('crackit_', 'intervio_');
+      item = localStorage.getItem(legacyKey);
+    }
     return item ? JSON.parse(item) : defaultVal;
   } catch (e) {
     return defaultVal;

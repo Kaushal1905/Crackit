@@ -1,8 +1,10 @@
-﻿# 🚀 Intervio: Premium BTech Placement Grilling & Preparation Console
+# 🎯 Crackit: Mock karo, Crack karo.
 
-Intervio is a premium, futuristic, and highly interactive placement preparation web console designed specifically for BTech students. It helps engineering candidates audit their resumes, target skill gaps for ATS systems, and run full technical mock interviews with speech-synthesized AI feedback.
+> **AI-powered mock interviews and ATS resume auditor for BTech placements.**
 
-Designed with a modern, glassmorphic **Polar Slate** theme, Intervio delivers a premium developer-hud dashboard experience.
+Crackit is a modern, futuristic, and highly interactive placement preparation web console designed specifically for engineering students. It helps BTech candidates audit their resumes, target skill gaps for ATS systems, and practice real-world technical mock interviews with speech-synthesized AI feedback.
+
+Designed with a high-contrast, glassmorphic **Polar Slate** theme, Crackit delivers a responsive developer-HUD dashboard experience.
 
 ---
 
@@ -15,7 +17,7 @@ Designed with a modern, glassmorphic **Polar Slate** theme, Intervio delivers a 
 ### 2. 📄 ATS Resume Auditor & Scanner
 * Drag-and-drop PDF resume extractor and parser.
 * Instant ATS percentage score calculation and technical keywords matching.
-* Pinpoints missing skill-gaps and provides recommendations for study resources.
+* Pinpoints missing skill-gaps and provides actionable recommendations for placement preparation.
 
 ### 3. 🎙️ Live AI Interview Room
 * Simulated candidate webcam HUD layout with visual scanning laser sweeps.
@@ -66,24 +68,24 @@ Designed with a modern, glassmorphic **Polar Slate** theme, Intervio delivers a 
 Make sure you have Node.js (version 16 or higher) installed.
 
 ### 2. Clone and Install Dependencies
-`ash
-git clone https://github.com/your-username/intervio.git
-cd intervio
+```bash
+git clone https://github.com/Kaushal1905/Intervio.git
+cd Intervio
 npm install
-`
+```
 
 ### 3. Run Development Server
-`ash
+```bash
 npm run dev
-`
+```
 Open [http://localhost:3000](http://localhost:3000) in your browser to access the app locally.
 
 ### 4. Production Build
 To test the production build and minification:
-`ash
+```bash
 npm run build
 npm run preview
-`
+```
 
 ---
 

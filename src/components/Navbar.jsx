@@ -38,11 +38,12 @@ export function Navbar({ currentUser, onOpenAuth, onLogout, onOpenSettings, acti
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <span style={{ fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', background: 'linear-gradient(to right, #0f172a, #4f46e5, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Intervio
+              Crackit
             </span>
+            <span style={{ fontSize: '1.15rem' }}>🎯</span>
             <span className="badge badge-indigo" style={{ fontSize: '0.65rem', padding: '0.15rem 0.5rem', border: '1px solid rgba(99,102,241,0.2)', background: 'rgba(99,102,241,0.06)' }}>BTech AI</span>
           </div>
-          <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Adaptive Engineering Placements</p>
+          <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.03em', fontWeight: 600 }}>Mock karo, Crack karo.</p>
         </div>
       </div>
 

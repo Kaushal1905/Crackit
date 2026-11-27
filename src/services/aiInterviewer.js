@@ -1,4 +1,4 @@
-// Intervio AI Interviewer Engine for BTech Engineering Disciplines
+// Crackit AI Interviewer Engine for BTech Engineering Disciplines
 
 const BTECH_QUESTION_BANK = {
   'Computer Science & Engineering': {

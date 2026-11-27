@@ -224,7 +224,7 @@ export function AuthModal({ isOpen, onClose, onAuthSuccess }) {
             <Sparkles size={24} color="#fff" />
           </div>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>
-            {isLogin ? 'Welcome Back to Intervio' : 'Create BTech Student Profile'}
+            {isLogin ? 'Welcome Back to Crackit 🎯' : 'Create BTech Student Profile'}
           </h2>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
             {isLogin ? 'Sign in to access your interview scorecards & history' : 'Tailor AI mock interviews to your engineering branch'}

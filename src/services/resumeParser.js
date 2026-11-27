@@ -1,4 +1,4 @@
-// Intervio Resume Scanner & ATS Parser Service
+// Crackit Resume Scanner & ATS Parser Service
 
 // List of standard technical skills & keywords across BTech engineering domains
 const TECH_KEYWORDS = {

@@ -11,6 +11,7 @@ import { ReportView } from './pages/ReportView';
 import { HistoryView } from './pages/HistoryView';
 import { SettingsView } from './pages/SettingsView';
 import { GuideView } from './pages/GuideView';
+import { AuthPage } from './pages/AuthPage';
 
 import { dbService } from './db/database';
 
@@ -65,6 +66,15 @@ export default function App() {
     setActiveTab('report');
     setIsMobileMenuOpen(false);
   };
+
+  // If not authenticated, display the dedicated Sign-In / Sign-Up Gateway page
+  if (!currentUser) {
+    return (
+      <AuthPage 
+        onAuthSuccess={handleAuthSuccess}
+      />
+    );
+  }
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-dark)' }}>

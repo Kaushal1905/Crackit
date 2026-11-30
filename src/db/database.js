@@ -74,7 +74,7 @@ function setLocalItem(key, val) {
 
 export const dbService = {
   // Authentication & Users
-  async registerUser({ name, email, password, branch, targetRole, year }) {
+  async registerUser({ name, email, password, branch, targetRole, year, college }) {
     const newUser = {
       id: 'usr_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
       name,
@@ -83,6 +83,7 @@ export const dbService = {
       branch: branch || 'Computer Science & Engineering',
       targetRole: targetRole || 'Software Development Engineer (SDE-1)',
       year: year || 'Final Year (4th)',
+      college: college || 'Engineering College',
       createdAt: new Date().toISOString(),
       avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(name)}`
     };

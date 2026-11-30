@@ -92,7 +92,6 @@ export function AuthModal({ isOpen, onClose, onAuthSuccess }) {
         isSandbox: settings.enableGoogleSandbox
       });
       onAuthSuccess(user);
-      setShowGooglePrompt(false);
       onClose();
     } catch (e) {
       setError(e.message || 'Google Sign-In failed.');
